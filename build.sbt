@@ -21,6 +21,10 @@ lazy val microservice = Project(appName, file("."))
     majorVersion := 0,
     scalaVersion := "3.3.6",
     libraryDependencies ++= AppDependencies.compile ++ AppDependencies.test,
+    excludeDependencies ++= Seq(
+      ExclusionRule("com.rabbitmq", "amqp-client"),
+      ExclusionRule("io.jsonwebtoken", "jjwt-impl")
+    ),
     scalacOptions := Seq(
       "-Wconf:src=routes/.*:s", // Silence warnings in generated routes
       "-Wconf:msg=unused.import&src=html/.*:s", // Silence unused import warnings in twirl templates
